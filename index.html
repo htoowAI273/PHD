@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video Downloader</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#101014;
+ color:white;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ padding:20px;
+}
+.app{
+ width:100%;
+ max-width:480px;
+ background:#1d1d24;
+ border-radius:20px;
+ padding:25px;
+ text-align:center;
+}
+.logo{font-size:45px;margin-bottom:10px}
+h1{font-size:25px;margin:8px}
+p{color:#aaa;font-size:14px;line-height:1.6}
+input{
+ width:100%;
+ padding:16px;
+ border:1px solid #444;
+ border-radius:10px;
+ background:#111;
+ color:white;
+ margin:15px 0;
+ font-size:15px;
+}
+button{
+ width:100%;
+ padding:16px;
+ border:0;
+ border-radius:10px;
+ background:#ff9000;
+ color:white;
+ font-size:16px;
+ font-weight:bold;
+ cursor:pointer;
+}
+button:disabled{opacity:.4}
+.result{
+ margin-top:20px;
+ padding:15px;
+ background:#111;
+ border-radius:10px;
+ display:none;
+}
+a{color:#ffad36}
+.note{font-size:12px;color:#888;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="app">
+ <div class="logo">⬇️</div>
+ <h1>Video Downloader</h1>
+ <p>Paste a direct video file URL below</p>
+
+ <input id="url" type="url"
+ placeholder="https://example.com/video.mp4">
+
+ <button onclick="downloadVideo()">
+ DOWNLOAD VIDEO
+ </button>
+
+ <div class="result" id="result">
+  <p id="message"></p>
+  <a id="downloadLink" href="#" download>
+   Save Video
+  </a>
+ </div>
+
+ <div class="note">
+ Only direct video links that you are authorized
+ to download are supported. DRM and restricted
+ content are not supported.
+ </div>
+</div>
+
+<script>
+function downloadVideo(){
+ const url=document.getElementById('url').value.trim();
+ const result=document.getElementById('result');
+ const message=document.getElementById('message');
+ const link=document.getElementById('downloadLink');
+
+ result.style.display='block';
+
+ try{
+  const parsed=new URL(url);
+
+  if(!['http:','https:'].includes(parsed.protocol)){
+   throw new Error();
+  }
+
+  if(!/\.(mp4|webm|mov)(?:$|[?#])/i.test(parsed.href)){
+   message.textContent=
+   'Please enter a direct MP4, WebM or MOV video URL. Website page URLs are not supported.';
+   link.style.display='none';
+   return;
+  }
+
+  message.textContent=
+  'Video link ready. Tap below to open or save the video.';
+  link.href=parsed.href;
+  link.style.display='inline-block';
+
+ }catch(e){
+  message.textContent='Invalid video URL. Please try again.';
+  link.style.display='none';
+ }
+}
+</script>
+</body>
+</html>
